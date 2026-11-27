@@ -1,7 +1,7 @@
 package messenger.exception;
 
 public class UsernameTakenException extends RuntimeException {
-  public UsernameTakenException(String message) {
-    super(message);
-  }
+    public UsernameTakenException(String username) {
+        super("Username "+username+" is already taken");
+    }
 }
