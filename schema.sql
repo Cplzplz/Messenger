@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS messages
     sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE RESTRICT,
     FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
-    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET RESTRICT,
     CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
 );
 
@@ -73,6 +73,6 @@ CREATE TABLE IF NOT EXISTS messages
     sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE RESTRICT,
     FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
-    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET RESTRICT,
     CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
     );
