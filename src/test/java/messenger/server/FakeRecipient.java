@@ -29,4 +29,8 @@ public class FakeRecipient implements Recipient{
     public void send(String line) {
         receivedMessages.add(line);
     }
+
+    public List<String> getReceivedMessages() {
+        return receivedMessages;
+    }
 }
