@@ -1,6 +1,4 @@
-DROP DATABASE IF EXISTS messenger;
-
-CREATE DATABASE messenger;
+CREATE DATABASE IF NOT EXISTS messenger;
 
 USE messenger;
 
@@ -38,9 +36,7 @@ CREATE TABLE IF NOT EXISTS messages
 );
 
 
-DROP DATABASE IF EXISTS messenger_test;
-
-CREATE DATABASE messenger_test;
+CREATE DATABASE IF NOT EXISTS messenger_test;
 
 USE messenger_test;
 
