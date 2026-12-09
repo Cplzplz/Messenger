@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS rooms
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO rooms(name) VALUES('general');
+INSERT IGNORE INTO rooms(name) VALUES('general');
 
 
 CREATE TABLE IF NOT EXISTS messages
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS messages
     sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE RESTRICT,
     FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
-    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET RESTRICT,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE RESTRICT,
     CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
 );
 
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS rooms
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 
-INSERT INTO rooms(name) VALUES('general');
+INSERT IGNORE INTO rooms(name) VALUES('general');
 
 
 CREATE TABLE IF NOT EXISTS messages
@@ -69,6 +69,6 @@ CREATE TABLE IF NOT EXISTS messages
     sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE RESTRICT,
     FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
-    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET RESTRICT,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE RESTRICT,
     CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
-    );
+);
