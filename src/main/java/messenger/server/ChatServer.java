@@ -12,6 +12,7 @@ import java.net.Socket;
 public class ChatServer {
     private int port;
     private Database db;
+    private ServerSocket serverSocket;
 
 
     public ChatServer(int port,Database db) {
@@ -26,14 +27,28 @@ public class ChatServer {
         MessageDao messageDao=new MessageDao(db);
 
         ChatService chatService=new ChatService();
-        ServerSocket serverSocket=new ServerSocket(port);
+        serverSocket = new ServerSocket(port);
         System.out.println("Server started on port " + port);
 
         while(true){
-            Socket socket=serverSocket.accept();
-            ClientHandler client=new ClientHandler(socket,chatService,userDao,roomDao,messageDao);
-            Thread thread=new Thread(client);
-            thread.start();
+            try{
+                Socket socket=serverSocket.accept();
+                ClientHandler client=new ClientHandler(socket,chatService,userDao,roomDao,messageDao);
+                Thread thread=new Thread(client);
+                thread.start();
+            }catch (IOException e){
+                if(serverSocket.isClosed()){
+                    break;
+                }
+                throw e;
+            }
+        }
+    }
+
+
+    public void stop() throws IOException{
+        if(serverSocket!=null && !serverSocket.isClosed()){
+            serverSocket.close();
         }
     }
 
