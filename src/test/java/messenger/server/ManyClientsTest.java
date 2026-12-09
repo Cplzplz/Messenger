@@ -144,7 +144,7 @@ public class ManyClientsTest {
                 }
             }
             senderPool.shutdownNow();
-            server.stop;
+            server.stop();
         }
     }
     private void waitForServer(int port) throws Exception{
